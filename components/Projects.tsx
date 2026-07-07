@@ -62,7 +62,7 @@ export default function Projects() {
             opacity: 1, 
             scale: 1, 
             y: 0,
-            transition: { type: "spring", stiffness: 90, damping: 14 }
+            transition: { type: "spring" as const, stiffness: 90, damping: 14 }
         }
     };
 
