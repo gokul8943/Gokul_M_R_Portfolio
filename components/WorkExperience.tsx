@@ -6,68 +6,154 @@ export default function WorkExperience() {
     const experiences = [
         {
             company: "CoreTech Voyage",
-            role: "junior MERN Stack Developer",
-            period: "2025 - Present",
+            role: "Junior MERN Stack Developer",
+            period: "2025 - PRESENT",
+            status: "ACTIVE_NODE",
+            statusCode: "RUNNING",
+            statusColor: "text-emerald-400 border-emerald-500/30 bg-emerald-950/20",
             description: "Created a full-stack MERN application for a client.",
-            skills: ["Node.js", "MongoDB", "Express.js", "Mongoose", "Socket.io", "SQL", "prisma", "React", "Redux"]
+            skills: ["Node.js", "MongoDB", "Express.js", "Mongoose", "Socket.io", "SQL", "Prisma", "React", "Redux"]
         },
         {
             company: "Trendgully",
             role: "Full Stack Software Engineer",
             period: "2024 - 2025",
-            description: "Developed interactive and responsive web application",
-            skills: ["React", "Node.js", "Express.js", "MongoDB", "React", "Redux"]
+            status: "ARCHIVED_NODE",
+            statusCode: "EXIT_SUCCESS (0)",
+            statusColor: "text-blue-400 border-blue-500/30 bg-blue-950/20",
+            description: "Developed interactive and responsive web applications.",
+            skills: ["React", "Node.js", "Express.js", "MongoDB", "Redux"]
         },
     ];
 
+    // Animation presets for log tracing
+    const terminalContainer = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+        }
+    };
+
+    const logRow = {
+        hidden: { opacity: 0, y: 10 },
+        visible: { 
+            opacity: 1, 
+            y: 0,
+            transition: { type: "spring", stiffness: 100, damping: 15 }
+        }
+    };
+
     return (
-        <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-black/5 dark:bg-white/5">
+        <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-black text-zinc-300 font-mono">
             <div className="max-w-4xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <span className="text-secondary text-sm font-medium uppercase tracking-wider">Career Path</span>
-                    <h2 className="text-3xl md:text-5xl font-bold mt-2">Work <span className="text-gradient">Experience</span></h2>
-                </motion.div>
+                
+                {/* Section Title */}
+                <div className="text-center mb-12">
+                    <p className="text-xs text-emerald-400 uppercase tracking-widest">// Trace production timeline</p>
+                    <h2 className="text-3xl md:text-4xl font-bold mt-2 text-white">
+                        history --verbose
+                    </h2>
+                </div>
 
-                <div className="relative border-l border-gray-200 dark:border-gray-700 ml-4 md:ml-6 space-y-12">
-                    {experiences.map((exp, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="relative pl-8 md:pl-12"
-                        >
-                            <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-primary border-4 border-white dark:border-gray-900" />
+                {/* Terminal Shell Panel */}
+                <div className="w-full border border-zinc-800 bg-[#0c0c0c] rounded-xl shadow-2xl overflow-hidden text-xs md:text-sm">
+                    
+                    {/* Header Controls */}
+                    <div className="flex items-center justify-between px-4 py-3 bg-[#141414] border-b border-zinc-800/60 select-none">
+                        <div className="flex items-center gap-2">
+                            <div className="w-3 h-3 rounded-full bg-red-500/30" />
+                            <div className="w-3 h-3 rounded-full bg-yellow-500/30" />
+                            <div className="w-3 h-3 rounded-full bg-emerald-500/30" />
+                        </div>
+                        <span className="text-xs text-zinc-500 font-medium">sh — query_experience.log</span>
+                        <div className="w-12" />
+                    </div>
 
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.role}</h3>
-                                <span className="text-sm font-medium text-primary bg-gray-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-0">
-                                    {exp.period}
-                                </span>
-                            </div>
-
-                            <h4 className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-3">{exp.company}</h4>
-                            <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                                {exp.description}
+                    {/* Terminal Body Screen */}
+                    <motion.div 
+                        variants={terminalContainer}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: "-100px" }}
+                        className="p-6 md:p-8 space-y-12"
+                    >
+                        {/* Initial Executed Prompt */}
+                        <motion.div variants={logRow} className="space-y-1">
+                            <p className="text-zinc-500">
+                                <span className="text-emerald-400">guest@developer</span>:<span className="text-blue-400">~</span>$ journalctl -u employment.service --no-pager
                             </p>
+                            <p className="text-zinc-600 italic">[Decoding historic sector tables...]</p>
+                        </motion.div>
 
-                            <div className="flex flex-wrap gap-2">
-                                {exp.skills.map((skill, skillIdx) => (
-                                    <span key={skillIdx} className="px-2 py-1 text-xs rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
-                                        {skill}
+                        {/* Staggered Experience Streams */}
+                        {experiences.map((exp, idx) => (
+                            <div key={idx} className="relative group">
+                                
+                                {/* Process Thread Identity Line */}
+                                <motion.div variants={logRow} className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                                    <div className="flex items-center flex-wrap gap-2.5">
+                                        <span className="text-emerald-500 font-bold text-base">⌃</span>
+                                        <span className="text-zinc-500 font-bold">[{exp.period}]</span>
+                                        <h3 className="text-white text-base font-bold tracking-wide">{exp.role}</h3>
+                                        <span className="text-zinc-600">@</span>
+                                        <span className="text-emerald-400 font-bold underline decoration-zinc-800 underline-offset-4">{exp.company}</span>
+                                    </div>
+                                    
+                                    {/* System Core Registry Status Tag */}
+                                    <span className={`px-2 py-0.5 text-[10px] rounded border font-bold ${exp.statusColor} self-start md:self-auto`}>
+                                        {exp.status}::{exp.statusCode}
                                     </span>
-                                ))}
+                                </motion.div>
+
+                                {/* Structural Tree Content Block */}
+                                <div className="space-y-3 pl-2 md:pl-4 border-l border-zinc-800/80 ml-2 relative">
+                                    
+                                    {/* Task description parameter path */}
+                                    <motion.div variants={logRow} className="flex items-start gap-2 text-zinc-400 leading-relaxed">
+                                        <span className="text-zinc-600 select-none font-bold">├── <span className="text-zinc-700 font-normal">desc:</span></span>
+                                        <p className="flex-1 text-sm">{exp.description}</p>
+                                    </motion.div>
+
+                                    {/* Tech array tracking parameter path */}
+                                    <motion.div variants={logRow} className="flex items-start gap-2">
+                                        <span className="text-zinc-600 select-none font-bold mt-1">└── <span className="text-zinc-700 font-normal">deps:</span></span>
+                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                            {exp.skills.map((skill, skillIdx) => (
+                                                <span 
+                                                    key={skillIdx} 
+                                                    className="px-2 py-0.5 text-[10px] rounded bg-zinc-900 border border-zinc-800/60 text-zinc-400 hover:border-emerald-500/20 hover:text-white transition-colors duration-200"
+                                                >
+                                                    {skill}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </motion.div>
+                                </div>
+                            </div>
+                        ))}
+
+                        {/* Terminal Complete Signal */}
+                        <motion.div variants={logRow} className="pt-4 border-t border-zinc-900 flex items-center justify-between text-zinc-600">
+                            <span>[Process completed successfully]</span>
+                            <div className="flex items-center gap-1.5">
+                                <span>guest@developer:~#</span>
+                                <span className="w-2 h-4 bg-emerald-400 animate-[blink_1s_infinite]" />
                             </div>
                         </motion.div>
-                    ))}
+
+                    </motion.div>
                 </div>
+
             </div>
+
+            {/* Custom Blinker Routine */}
+            <style jsx global>{`
+                @keyframes blink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0; }
+                }
+            `}</style>
         </section>
     );
 }

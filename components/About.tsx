@@ -9,58 +9,124 @@ export default function About() {
         { title: "Fast Learner", desc: "Adapting to new technologies and frameworks is second nature to me." },
     ];
 
+    // Animation configurations for terminal lines
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.15,
+                delayChildren: 0.1
+            }
+        }
+    };
+
+    const lineVariants = {
+        hidden: { opacity: 0, x: -10 },
+        visible: { 
+            opacity: 1, 
+            x: 0,
+            transition: { type: "spring", stiffness: 100, damping: 15 }
+        }
+    };
+
     return (
-        <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 relative">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <span className="text-secondary text-sm font-medium uppercase tracking-wider">About Me</span>
-                    <h2 className="text-3xl md:text-5xl font-bold mt-2">Driven by <span className="text-gradient">Innovation</span></h2>
-                </motion.div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="relative"
-                    >
-                        <div className="relative z-10 glass-card p-8 rounded-2xl">
-                            <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">My Journey</h3>
-                            <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-                                I started my coding journey with a simple curiosity about how things work on the internet.
-                                What began as a hobby quickly turned into a passion for building robust, scalable applications.
-                                As a self-taught developer, I&apos;ve spent countless hours mastering the MERN stack and exploring new technologies.
-                            </p>
-                            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                                Today, I build full-stack applications that are not just functional but also visually stunning.
-                                I believe in writing clean, maintainable code and delivering exceptional user experiences.
-                            </p>
-                        </div>
-                        <div className="absolute top-4 -left-4 w-full h-full bg-primary/10 rounded-2xl -z-10" />
-                    </motion.div>
-
-                    <div className="space-y-6">
-                        {features.map((feature, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, x: 50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: idx * 0.1 }}
-                                className="p-6 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 hover:border-primary/50 transition-colors"
-                            >
-                                <h4 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{feature.title}</h4>
-                                <p className="text-gray-600 dark:text-gray-400">{feature.desc}</p>
-                            </motion.div>
-                        ))}
-                    </div>
+        <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-black text-zinc-300 selection:bg-emerald-500/30 selection:text-emerald-400">
+            <div className="max-w-4xl mx-auto">
+                
+                {/* Section Header */}
+                <div className="text-center mb-12">
+                    <p className="text-xs font-mono text-emerald-400 uppercase tracking-widest">// Profile execution</p>
+                    <h2 className="text-3xl md:text-4xl font-mono font-bold mt-2 text-white">
+                        whoami<span className="text-emerald-400">.sh</span>
+                    </h2>
                 </div>
+
+                {/* CMD / Terminal Window */}
+                <div className="w-full border border-zinc-800 bg-[#0c0c0c] rounded-xl shadow-2xl overflow-hidden font-mono text-sm md:text-base">
+                    
+                    {/* Terminal Header / Top Bar */}
+                    <div className="flex items-center justify-between px-4 py-3 bg-[#141414] border-b border-zinc-800/60 select-none">
+                        <div className="flex items-center gap-2">
+                            <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                            <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                        </div>
+                        <span className="text-xs text-zinc-500 font-medium">bash — about_me.md</span>
+                        <div className="w-12" /> {/* Balancing spacer */}
+                    </div>
+
+                    {/* Terminal Body */}
+                    <motion.div 
+                        variants={containerVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: "-100px" }}
+                        className="p-6 md:p-8 space-y-6 min-h-[450px]"
+                    >
+                        {/* Command 1: Reading the Journey */}
+                        <motion.div variants={lineVariants} className="space-y-1">
+                            <p className="text-zinc-500">
+                                <span className="text-emerald-400">guest@developer</span>:<span className="text-blue-400">~</span>$ cat journey.txt
+                            </p>
+                        </motion.div>
+
+                        {/* Journey Content */}
+                        <motion.div variants={lineVariants} className="pl-4 border-l-2 border-zinc-800 space-y-4 text-zinc-400 leading-relaxed">
+                            <p>
+                                I started my coding journey with a simple curiosity about how things work on the internet. 
+                                What began as a hobby quickly turned into a passion for building robust, scalable applications. 
+                                As a self-taught developer, I&apos;ve spent countless hours mastering web ecosystems and exploring modern technical design patterns.
+                            </p>
+                            <p>
+                                Today, I build full-stack applications that are not just functional but structured to offer clean, performant, and exceptional user experiences.
+                            </p>
+                        </motion.div>
+
+                        {/* Command 2: Fetching Core Strengths */}
+                        <motion.div variants={lineVariants} className="pt-4">
+                            <p className="text-zinc-500">
+                                <span className="text-emerald-400">guest@developer</span>:<span className="text-blue-400">~</span>$ ./get_attributes.sh --detailed
+                            </p>
+                        </motion.div>
+
+                        {/* Features Output Mapping */}
+                        <div className="grid grid-cols-1 gap-4 pl-4">
+                            {features.map((feature, idx) => (
+                                <motion.div 
+                                    key={idx}
+                                    variants={lineVariants}
+                                    className="p-4 bg-zinc-900/40 border border-zinc-800/50 rounded-lg hover:border-emerald-500/30 transition-colors duration-300 group"
+                                >
+                                    <div className="flex items-center gap-2 mb-1.5">
+                                        <span className="text-emerald-500 font-bold group-hover:animate-pulse">➔</span>
+                                        <h4 className="text-white font-bold tracking-wide">{feature.title}</h4>
+                                    </div>
+                                    <p className="text-zinc-400 pl-5 text-xs md:text-sm leading-relaxed">{feature.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+
+                        {/* Terminal Prompt End Accent */}
+                        <motion.div variants={lineVariants} className="pt-4 flex items-center gap-2">
+                            <p className="text-zinc-500">
+                                <span className="text-emerald-400">guest@developer</span>:<span className="text-blue-400">~</span>$ 
+                            </p>
+                            <span className="w-2 h-4 bg-emerald-400 animate-[blink_1s_infinite]" />
+                        </motion.div>
+
+                    </motion.div>
+                </div>
+
             </div>
+
+            {/* Subtle global styling injector for terminal cursor pulse */}
+            <style jsx global>{`
+                @keyframes blink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0; }
+                }
+            `}</style>
         </section>
     );
 }
