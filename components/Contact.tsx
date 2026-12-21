@@ -127,7 +127,7 @@ export default function Contact() {
                                             type="text" 
                                             required
                                             className="w-full bg-[#111111] border border-zinc-800/80 rounded-lg pl-7 pr-4 py-2.5 text-white placeholder-zinc-700 focus:outline-none focus:border-emerald-500/40 focus:bg-black/40 transition-all" 
-                                            placeholder="John Doe" 
+                                            placeholder="Your full name" 
                                         />
                                     </div>
                                 </div>
@@ -139,7 +139,7 @@ export default function Contact() {
                                             type="email" 
                                             required
                                             className="w-full bg-[#111111] border border-zinc-800/80 rounded-lg pl-7 pr-4 py-2.5 text-white placeholder-zinc-700 focus:outline-none focus:border-emerald-500/40 focus:bg-black/40 transition-all" 
-                                            placeholder="john@example.com" 
+                                            placeholder="name@company.com" 
                                         />
                                     </div>
                                 </div>
@@ -153,7 +153,7 @@ export default function Contact() {
                                         type="text" 
                                         required
                                         className="w-full bg-[#111111] border border-zinc-800/80 rounded-lg pl-7 pr-4 py-2.5 text-white placeholder-zinc-700 focus:outline-none focus:border-emerald-500/40 focus:bg-black/40 transition-all" 
-                                        placeholder="Project Development Architecture Inquiry" 
+                                        placeholder="Project inquiry or collaboration" 
                                     />
                                 </div>
                             </div>
@@ -165,7 +165,7 @@ export default function Contact() {
                                         rows={4} 
                                         required
                                         className="w-full bg-[#111111] border border-zinc-800/80 rounded-lg p-3 text-white placeholder-zinc-700 focus:outline-none focus:border-emerald-500/40 focus:bg-black/40 transition-all resize-none font-mono" 
-                                        placeholder="Describe parameters of assignment or functional objective..." 
+                                        placeholder="Describe your project requirements or collaboration goals..." 
                                     />
                                 </div>
                             </div>

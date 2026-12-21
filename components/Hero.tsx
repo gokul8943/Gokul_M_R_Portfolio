@@ -197,11 +197,11 @@ function BootScreen({ onFinish }: { onFinish: () => void }) {
 // ---- Hero terminal typewriter (post-boot headline) ------------------------
 const TERMINAL_LINES = [
     { type: 'cmd', text: 'whoami' },
-    { type: 'out', text: 'Software Developer — self-taught, product-obsessed.' },
+    { type: 'out', text: 'Product-Focused Full Stack Developer' },
     { type: 'cmd', text: 'cat mission.txt' },
     {
         type: 'out',
-        text: 'Building accessible, human-centered digital experiences.',
+        text: 'Building production-grade web applications with a product mindset — from API architecture to shipped product.',
     },
     { type: 'cmd', text: './view-work.sh' },
 ];

@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Gokul M R",
-  description: "We Will Code, We Will Rock You!",
+  description: "Product-Focused Full Stack Developer building production-grade web applications with a focus on API architecture, database design, and AI-powered products.",
 };
 
 

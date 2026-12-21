@@ -11,7 +11,7 @@ export default function WorkExperience() {
             status: "ACTIVE_NODE",
             statusCode: "RUNNING",
             statusColor: "text-emerald-400 border-emerald-500/30 bg-emerald-950/20",
-            description: "Created a full-stack MERN application for a client.",
+            description: "Designed and built a full-stack MERN application for a production client, covering API architecture, database schema design, authentication, and frontend implementation.",
             skills: ["Node.js", "MongoDB", "Express.js", "Mongoose", "Socket.io", "SQL", "Prisma", "React", "Redux"]
         },
         {
@@ -21,7 +21,7 @@ export default function WorkExperience() {
             status: "ARCHIVED_NODE",
             statusCode: "EXIT_SUCCESS (0)",
             statusColor: "text-blue-400 border-blue-500/30 bg-blue-950/20",
-            description: "Developed interactive and responsive web applications.",
+            description: "Developed interactive, responsive web applications with a focus on performant frontend code and maintainable backend services.",
             skills: ["React", "Node.js", "Express.js", "MongoDB", "Redux"]
         },
     ];

@@ -9,7 +9,7 @@ export default function Services() {
         {
             icon: <FaCode />,
             title: "Full-Stack Web Dev",
-            desc: "Building end-to-end web solutions using Next.js, React, and Node.js.",
+            desc: "End-to-end web applications using Next.js, React, and Node.js — from database schema to production deployment.",
             id: "SRV-01",
             port: ":3000",
             endpoint: "GET /apps/*"
@@ -17,7 +17,7 @@ export default function Services() {
         {
             icon: <FaServer />,
             title: "API Development",
-            desc: "Designing robust and scalable RESTful and GraphQL APIs.",
+            desc: "RESTful and GraphQL APIs designed for scalability, maintainability, and clear documentation.",
             id: "SRV-02",
             port: ":8080",
             endpoint: "POST /graphql"
@@ -25,7 +25,7 @@ export default function Services() {
         {
             icon: <FaMobileAlt />,
             title: "UI/UX Development",
-            desc: "Creating pixel-perfect, responsive, and accessible user interfaces.",
+            desc: "Responsive, accessible user interfaces built with modern frontend tooling and design systems.",
             id: "SRV-03",
             port: ":6006",
             endpoint: "WS /ui-stream"
@@ -33,7 +33,7 @@ export default function Services() {
         {
             icon: <FaRocket />,
             title: "Deployments",
-            desc: "Managing cloud infrastructure and deployments on AWS, Vercel, and Docker.",
+            desc: "Cloud infrastructure and deployment pipelines on AWS, Vercel, and Docker.",
             id: "SRV-04",
             port: ":443",
             endpoint: "SSL /prod-env"

@@ -4,9 +4,9 @@ import { motion, Variants } from 'framer-motion';
 
 export default function About() {
     const features = [
-        { title: "Self-Taught", desc: "Driven by curiosity, I've mastered modern web stacks through continuous learning and building." },
-        { title: "Problem Solver", desc: "I don't just write code; I solve complex real-world problems with efficient solutions." },
-        { title: "Fast Learner", desc: "Adapting to new technologies and frameworks is second nature to me." },
+        { title: "Full-Stack Engineering", desc: "Building end-to-end applications — from database schema and API design to responsive frontend implementation and production deployment." },
+        { title: "Product Thinking", desc: "Translating product requirements into technical architecture, prioritizing features that deliver real user value and maintainable code." },
+        { title: "Backend & APIs", desc: "Designing scalable RESTful and GraphQL APIs, optimizing database queries, and implementing production-ready backend services." },
     ];
 
     // Animation configurations for terminal lines
@@ -74,12 +74,10 @@ export default function About() {
                         {/* Journey Content */}
                         <motion.div variants={lineVariants} className="pl-4 border-l-2 border-zinc-800 space-y-4 text-zinc-400 leading-relaxed">
                             <p>
-                                I started my coding journey with a simple curiosity about how things work on the internet.
-                                What began as a hobby quickly turned into a passion for building robust, scalable applications.
-                                As a self-taught developer, I&apos;ve spent countless hours mastering web ecosystems and exploring modern technical design patterns.
+                                I began with a curiosity about how things work on the internet, which grew into a focus on building software that people actually use. Over time, I moved beyond frontend development into full-stack engineering — designing databases, architecting APIs, and shipping complete products.
                             </p>
                             <p>
-                                Today, I build full-stack applications that are not just functional but structured to offer clean, performant, and exceptional user experiences.
+                                Today, I build full-stack web applications that are performant, maintainable, and production-ready. My work spans API architecture, database design, frontend implementation, and AI-powered features, always with the end user in mind.
                             </p>
                         </motion.div>
 

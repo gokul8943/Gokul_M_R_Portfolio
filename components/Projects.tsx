@@ -12,7 +12,7 @@ export default function Projects() {
     const projects = [
         {
             title: "AI Interview Platform",
-            desc: "A comprehensive AI-powered dashboard for conducting automated technical interviews. Features include real-time candidate scoring, automated behavioral analysis, and detailed performance metrics to streamline the hiring process.",
+            desc: "AI-powered dashboard for automated technical interviews. Includes real-time candidate scoring, behavioral analysis, and performance metrics to streamline hiring.",
             tags: ["React.js", "Node.js", "Express.js", "TypeScript", "Tailwind"],
             github: "https://github.com/gokul8943/Ai-interview-prep.git",
             demo: "https://intelliprep-kw3t.onrender.com",
@@ -21,7 +21,7 @@ export default function Projects() {
         },
         {
             title: "AI Image Generation",
-            desc: "A creative studio application leveraging stable diffusion models. Users can generate high-fidelity artwork from text prompts, explore a community gallery, and fine-tune generation parameters in real-time.",
+            desc: "Creative studio application using stable diffusion models for text-to-image generation, with a community gallery and real-time parameter controls.",
             tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Redux"],
             github: "https://github.com/gokul8943/Imagify.git",
             demo: null, // Set explicitly to null instead of omitting for explicit terminal validation
@@ -30,7 +30,7 @@ export default function Projects() {
         },
         {
             title: "Real Estate Platform",
-            desc: "A modern property listing marketplace connecting buyers and sellers. Includes interactive map search, virtual tours, mortgage calculator, and real-time appointment scheduling features.",
+            desc: "Property listing marketplace connecting buyers and sellers, with interactive map search, virtual tours, mortgage calculator, and appointment scheduling.",
             tags: ["React.js", "Node.js", "Socket.io", "MongoDB"],
             github: "https://github.com/gokul8943/RealEstate.git",
             demo: null,
