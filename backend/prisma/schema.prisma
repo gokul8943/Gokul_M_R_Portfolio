@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  adminId   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id              String           @id @default(uuid())
+  title           String
+  slug            String           @unique
+  shortDescription String
+  fullDescription  String?
+  thumbnail       String?
+  githubUrl       String?
+  liveDemoUrl     String?
+  category        String?
+  featured        Boolean          @default(false)
+  published       Boolean          @default(false)
+  displayOrder    Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  images          ProjectImage[]
+  technologies    ProjectTechnology[]
+}
+
+model ProjectImage {
+  id        String   @id @default(uuid())
+  projectId String
+  url       String
+  alt       String?
+  displayOrder Int   @default(0)
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectTechnology {
+  projectId       String
+  technologyId    String
+  project         Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology      Technology  @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+  @@id([projectId, technologyId])
+}
+
+model Technology {
+  id            String           @id @default(uuid())
+  name          String           @unique
+  category      String
+  icon          String?
+  experienceLevel String?
+  displayOrder  Int              @default(0)
+  isVisible     Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  projects      ProjectTechnology[]
+  experiences   ExperienceTechnology[]
+}
+
+model Experience {
+  id              String   @id @default(uuid())
+  company         String
+  role            String
+  employmentType  String?
+  location        String?
+  startDate       DateTime
+  endDate         DateTime?
+  isCurrent       Boolean  @default(false)
+  description     String?
+  responsibilities Json?
+  achievements    Json?
+  displayOrder    Int      @default(0)
+  isVisible       Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  technologies    ExperienceTechnology[]
+}
+
+model ExperienceTechnology {
+  experienceId    String
+  technologyId    String
+  experience      Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  technology      Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+  @@id([experienceId, technologyId])
+}
